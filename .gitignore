@@ -1,0 +1,11 @@
+node_modules/
+circuits/node_modules/
+circuits/pot12_*.ptau
+circuits/age_verify_0000.zkey
+circuits/witness.wtns
+circuits/proof.json
+circuits/public.json
+circuits/input.json
+*.log
+.DS_Store
+Thumbs.db

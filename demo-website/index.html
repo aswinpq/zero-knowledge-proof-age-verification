@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Private Age Verification using Zero-Knowledge Proofs — prove your age without revealing your birthdate.">
+    <title>Age Verification — ZK Proof Demo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Animated background particles -->
+    <div class="bg-particles" id="particles"></div>
+
+    <!-- Floating orbs -->
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+
+    <!-- Main container -->
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2L3 7V12C3 17.25 6.75 22.05 12 23C17.25 22.05 21 17.25 21 12V7L12 2Z"
+                            stroke="url(#shield-grad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            fill="none" />
+                        <path d="M9 12L11 14L15 10" stroke="url(#check-grad)" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                        <defs>
+                            <linearGradient id="shield-grad" x1="3" y1="2" x2="21" y2="23">
+                                <stop stop-color="#6C5CE7" />
+                                <stop offset="1" stop-color="#00D2FF" />
+                            </linearGradient>
+                            <linearGradient id="check-grad" x1="9" y1="10" x2="15" y2="14">
+                                <stop stop-color="#00D2FF" />
+                                <stop offset="1" stop-color="#00F5A0" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <span class="logo-text">ZK<span class="logo-accent">Verify</span></span>
+            </div>
+            <div class="header-badge">
+                <span class="badge-dot"></span>
+                Zero-Knowledge Proof
+            </div>
+        </header>
+
+        <!-- Age Gate Card -->
+        <main class="gate-card" id="gateCard">
+            <!-- Default State -->
+            <div class="card-state" id="stateDefault">
+                <div class="shield-icon-wrapper">
+                    <div class="shield-glow"></div>
+                    <svg class="shield-icon" width="80" height="80" viewBox="0 0 24 24" fill="none">
+                        <path d="M12 2L3 7V12C3 17.25 6.75 22.05 12 23C17.25 22.05 21 17.25 21 12V7L12 2Z"
+                            stroke="url(#shield-main)" stroke-width="1.5" fill="url(#shield-fill)" />
+                        <path d="M12 8V13M12 16H12.01" stroke="white" stroke-width="1.5" stroke-linecap="round" />
+                        <defs>
+                            <linearGradient id="shield-main" x1="3" y1="2" x2="21" y2="23">
+                                <stop stop-color="#6C5CE7" />
+                                <stop offset="1" stop-color="#00D2FF" />
+                            </linearGradient>
+                            <linearGradient id="shield-fill" x1="3" y1="2" x2="21" y2="23">
+                                <stop stop-color="rgba(108,92,231,0.15)" />
+                                <stop offset="1" stop-color="rgba(0,210,255,0.15)" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <h1 class="card-title">Age Verification Required</h1>
+                <p class="card-subtitle">This content requires you to be <strong id="ageDisplay">18 or older</strong>.
+                    Verify your age
+                    privately using a zero-knowledge proof — your birthdate is never shared.</p>
+
+                <div class="age-threshold-selector">
+                    <span class="threshold-label">Required Age</span>
+                    <div class="threshold-buttons">
+                        <button class="threshold-btn" data-age="13">13+</button>
+                        <button class="threshold-btn active" data-age="18">18+</button>
+                        <button class="threshold-btn" data-age="21">21+</button>
+                    </div>
+                </div>
+                <div class="privacy-badges">
+                    <div class="privacy-badge">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                            <path
+                                d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z"
+                                stroke="currentColor" stroke-width="2" />
+                            <path d="M8 12L11 15L16 9" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                        No data sent
+                    </div>
+                    <div class="privacy-badge">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                            <path
+                                d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z"
+                                stroke="currentColor" stroke-width="2" />
+                            <path d="M8 12L11 15L16 9" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                        Cryptographic proof
+                    </div>
+                    <div class="privacy-badge">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                            <path
+                                d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z"
+                                stroke="currentColor" stroke-width="2" />
+                            <path d="M8 12L11 15L16 9" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                        Privacy preserved
+                    </div>
+                </div>
+
+                <button class="verify-btn" id="verifyBtn">
+                    <span class="btn-text">Verify My Age</span>
+                    <span class="btn-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                            <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </span>
+                </button>
+
+                <p class="card-note">Requires the ZKVerify browser extension</p>
+            </div>
+
+            <!-- Verifying State -->
+            <div class="card-state hidden" id="stateVerifying">
+                <div class="spinner-wrapper">
+                    <div class="spinner"></div>
+                    <div class="spinner-inner"></div>
+                </div>
+                <h2 class="card-title">Verifying Proof...</h2>
+                <p class="card-subtitle">Checking your zero-knowledge proof cryptographically. No personal data is being
+                    transmitted.</p>
+                <div class="proof-steps">
+                    <div class="proof-step active" id="step1">
+                        <div class="step-indicator"></div>
+                        <span>Receiving proof from extension</span>
+                    </div>
+                    <div class="proof-step" id="step2">
+                        <div class="step-indicator"></div>
+                        <span>Validating public signals</span>
+                    </div>
+                    <div class="proof-step" id="step3">
+                        <div class="step-indicator"></div>
+                        <span>Verifying Groth16 proof</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Granted State -->
+            <div class="card-state hidden" id="stateGranted">
+                <div class="success-icon-wrapper">
+                    <div class="success-glow"></div>
+                    <div class="success-ring"></div>
+                    <svg class="success-icon" width="64" height="64" viewBox="0 0 24 24" fill="none">
+                        <path d="M8 12L11 15L16 9" stroke="#00F5A0" stroke-width="2.5" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                </div>
+                <h2 class="card-title success-title">Access Granted</h2>
+                <p class="card-subtitle">Your age has been verified cryptographically. No personal information was
+                    shared.</p>
+                <button class="verify-btn success-btn" id="viewContentBtn">
+                    <span class="btn-text">View Content</span>
+                    <span class="btn-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                            <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </span>
+                </button>
+            </div>
+
+            <!-- Denied State -->
+            <div class="card-state hidden" id="stateDenied">
+                <div class="denied-icon-wrapper">
+                    <div class="denied-glow"></div>
+                    <svg class="denied-icon" width="64" height="64" viewBox="0 0 24 24" fill="none">
+                        <circle cx="12" cy="12" r="10" stroke="#FF6B6B" stroke-width="2" />
+                        <path d="M15 9L9 15M9 9L15 15" stroke="#FF6B6B" stroke-width="2" stroke-linecap="round" />
+                    </svg>
+                </div>
+                <h2 class="card-title denied-title">Access Denied</h2>
+                <p class="card-subtitle">The proof indicates the age requirement is not met. You must be 18 or older to
+                    access this content.</p>
+                <button class="verify-btn denied-btn" id="tryAgainBtn">
+                    <span class="btn-text">Try Again</span>
+                </button>
+            </div>
+
+            <!-- No Extension State -->
+            <div class="card-state hidden" id="stateNoExtension">
+                <div class="warning-icon-wrapper">
+                    <svg class="warning-icon" width="64" height="64" viewBox="0 0 24 24" fill="none">
+                        <path d="M12 9V13M12 17H12.01" stroke="#FFD93D" stroke-width="2" stroke-linecap="round" />
+                        <path
+                            d="M10.29 3.86L1.82 18A2 2 0 003.54 21H20.46A2 2 0 0022.18 18L13.71 3.86A2 2 0 0010.29 3.86Z"
+                            stroke="#FFD93D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            fill="rgba(255,217,61,0.1)" />
+                    </svg>
+                </div>
+                <h2 class="card-title warning-title">Extension Not Detected</h2>
+                <p class="card-subtitle">The ZKVerify browser extension is needed to generate an age proof. Please
+                    install it and try again.</p>
+                <button class="verify-btn" id="retryBtn">
+                    <span class="btn-text">Retry</span>
+                </button>
+            </div>
+        </main>
+
+        <!-- Proof Details Panel (shown after verification) -->
+        <div class="proof-details hidden" id="proofDetails">
+            <h3 class="details-title">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                    <path d="M14 2H6A2 2 0 004 4V20A2 2 0 006 22H18A2 2 0 0020 20V8L14 2Z" stroke="currentColor"
+                        stroke-width="2" />
+                    <path d="M14 2V8H20" stroke="currentColor" stroke-width="2" />
+                    <path d="M16 13H8M16 17H8M10 9H8" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                </svg>
+                Proof Details
+            </h3>
+            <div class="detail-row">
+                <span class="detail-label">Protocol</span>
+                <span class="detail-value">Groth16 (zkSNARK)</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Curve</span>
+                <span class="detail-value">BN128</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Min Age Required</span>
+                <span class="detail-value" id="detailMinAge">18</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Verification Date</span>
+                <span class="detail-value" id="detailDate">—</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Birthdate Revealed</span>
+                <span class="detail-value detail-safe">None ✓</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Proof Valid</span>
+                <span class="detail-value" id="detailValid">—</span>
+            </div>
+            <div class="detail-collapsible">
+                <button class="detail-toggle" id="toggleRawProofBtn">
+                    <span>View Raw Proof Data</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                        <path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                    </svg>
+                </button>
+                <pre class="raw-proof hidden" id="rawProof"></pre>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Built with <span class="footer-accent">Circom + snarkjs</span> • Zero-Knowledge Proofs</p>
+            <p class="footer-sub">Your privacy is mathematically guaranteed</p>
+        </footer>
+    </div>
+
+    <!-- Content Page (hidden by default) -->
+    <div class="content-page hidden" id="contentPage">
+        <header class="header">
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
+                        <path d="M12 2L3 7V12C3 17.25 6.75 22.05 12 23C17.25 22.05 21 17.25 21 12V7L12 2Z"
+                            stroke="url(#shield-grad2)" stroke-width="2" fill="none" />
+                        <path d="M9 12L11 14L15 10" stroke="url(#check-grad2)" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                        <defs>
+                            <linearGradient id="shield-grad2" x1="3" y1="2" x2="21" y2="23">
+                                <stop stop-color="#6C5CE7" />
+                                <stop offset="1" stop-color="#00D2FF" />
+                            </linearGradient>
+                            <linearGradient id="check-grad2" x1="9" y1="10" x2="15" y2="14">
+                                <stop stop-color="#00D2FF" />
+                                <stop offset="1" stop-color="#00F5A0" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <span class="logo-text">ZK<span class="logo-accent">Verify</span></span>
+            </div>
+            <div class="header-badge verified-badge">
+                <span class="badge-dot verified-dot"></span>
+                Age Verified
+            </div>
+        </header>
+        <main class="content-main">
+            <div class="content-hero">
+                <h1>🎉 Welcome to Protected Content</h1>
+                <p>You've successfully verified your age using a zero-knowledge proof. Your actual birthdate was
+                    <strong>never</strong> transmitted to this website.
+                </p>
+            </div>
+            <div class="content-grid">
+                <div class="content-card">
+                    <div class="content-card-icon">🔒</div>
+                    <h3>Privacy Preserved</h3>
+                    <p>Only a cryptographic proof was sent — no personal data, no birthdate, no name. Just math.</p>
+                </div>
+                <div class="content-card">
+                    <div class="content-card-icon">⚡</div>
+                    <h3>Instant Verification</h3>
+                    <p>The Groth16 proof was verified in milliseconds using elliptic curve pairings on BN128.</p>
+                </div>
+                <div class="content-card">
+                    <div class="content-card-icon">🛡️</div>
+                    <h3>Tamper-Proof</h3>
+                    <p>The proof is cryptographically sound — it's mathematically impossible to forge a valid proof
+                        without knowing the private inputs.</p>
+                </div>
+            </div>
+            <div class="content-how">
+                <h2>How It Works</h2>
+                <div class="how-steps">
+                    <div class="how-step">
+                        <div class="how-number">1</div>
+                        <div>
+                            <h4>Enter Birthdate (Extension)</h4>
+                            <p>Your birthdate is stored locally in the browser extension. It never leaves your device.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="how-step">
+                        <div class="how-number">2</div>
+                        <div>
+                            <h4>Generate ZK Proof</h4>
+                            <p>The extension runs a zkSNARK circuit that proves (current_date - birthdate) ≥ 18 years.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="how-step">
+                        <div class="how-number">3</div>
+                        <div>
+                            <h4>Verify Cryptographically</h4>
+                            <p>The website verifies the proof using the public verification key. Only the result
+                                (true/false) is revealed.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/snarkjs@0.7.5/build/snarkjs.min.js"></script>
+    <script src="verifier.js"></script>
+</body>
+
+</html>

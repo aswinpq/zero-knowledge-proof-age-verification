@@ -1,0 +1,9 @@
+{
+  "name": "zk-age-verify-circuits",
+  "version": "1.0.0",
+  "description": "ZK Age Verification circuits using Circom",
+  "dependencies": {
+    "circomlib": "^2.0.5",
+    "snarkjs": "^0.7.5"
+  }
+}

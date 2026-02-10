@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZKVerify</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="popup.css">
+</head>
+
+<body>
+    <div class="popup-container">
+        <!-- Header -->
+        <div class="popup-header">
+            <div class="popup-logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path d="M12 2L3 7V12C3 17.25 6.75 22.05 12 23C17.25 22.05 21 17.25 21 12V7L12 2Z" stroke="url(#pg)"
+                        stroke-width="2" fill="none" />
+                    <path d="M9 12L11 14L15 10" stroke="url(#cg)" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                    <defs>
+                        <linearGradient id="pg" x1="3" y1="2" x2="21" y2="23">
+                            <stop stop-color="#6C5CE7" />
+                            <stop offset="1" stop-color="#00D2FF" />
+                        </linearGradient>
+                        <linearGradient id="cg" x1="9" y1="10" x2="15" y2="14">
+                            <stop stop-color="#00D2FF" />
+                            <stop offset="1" stop-color="#00F5A0" />
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <span class="popup-title">ZK<span class="accent">Verify</span></span>
+            </div>
+            <div class="status-badge" id="statusBadge">
+                <span class="status-dot" id="statusDot"></span>
+                <span id="statusText">Not Set</span>
+            </div>
+        </div>
+
+        <!-- Birthdate Input Section -->
+        <div class="section" id="inputSection">
+            <label class="input-label">Your Birthdate</label>
+            <p class="input-desc">Stored locally on this device only. Never sent anywhere.</p>
+            <input type="date" id="birthdateInput" class="date-input" max="">
+            <button class="save-btn" id="saveBtn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                    <path d="M19 21H5A2 2 0 013 19V5A2 2 0 015 3H16L21 8V19A2 2 0 0119 21Z" stroke="currentColor"
+                        stroke-width="2" />
+                    <path d="M17 21V13H7V21" stroke="currentColor" stroke-width="2" />
+                    <path d="M7 3V8H15" stroke="currentColor" stroke-width="2" />
+                </svg>
+                Save Securely
+            </button>
+        </div>
+
+        <!-- Stored Info -->
+        <div class="section hidden" id="storedSection">
+            <div class="stored-card">
+                <div class="stored-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                        <rect x="3" y="11" width="18" height="11" rx="2" stroke="#00F5A0" stroke-width="2" />
+                        <path d="M7 11V7A5 5 0 0117 7V11" stroke="#00F5A0" stroke-width="2" />
+                        <circle cx="12" cy="16" r="1" fill="#00F5A0" />
+                    </svg>
+                </div>
+                <div class="stored-info">
+                    <span class="stored-label">Birthdate Stored</span>
+                    <span class="stored-value" id="storedDate">—</span>
+                </div>
+                <button class="clear-btn" id="clearBtn" title="Remove stored birthdate">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                        <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Privacy Info -->
+        <div class="privacy-section">
+            <div class="privacy-item">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                    <path
+                        d="M12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22Z"
+                        stroke="currentColor" stroke-width="2" />
+                    <path d="M8 12L11 15L16 9" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                </svg>
+                <span>Local storage only</span>
+            </div>
+            <div class="privacy-item">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                    <path
+                        d="M12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22Z"
+                        stroke="currentColor" stroke-width="2" />
+                    <path d="M8 12L11 15L16 9" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                </svg>
+                <span>Zero-knowledge proof</span>
+            </div>
+            <div class="privacy-item">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                    <path
+                        d="M12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22Z"
+                        stroke="currentColor" stroke-width="2" />
+                    <path d="M8 12L11 15L16 9" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                </svg>
+                <span>No server communication</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+
+</html>
