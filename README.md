@@ -1,70 +1,92 @@
-# 🛡️ ZK Age Verification — Private Age Proofs with Zero-Knowledge
+# ZK Age Verification
 
-Prove you're over 18 (or any age) **without revealing your birthdate** — using zero-knowledge proofs (zkSNARKs).
+Private age verification using Zero-Knowledge Proofs (zkSNARKs). Prove you are over a required age without revealing your birthdate.
 
-![Tech](https://img.shields.io/badge/Circom-zkSNARK-6C5CE7?style=flat-square)
-![Tech](https://img.shields.io/badge/snarkjs-Groth16-00D2FF?style=flat-square)
-![Tech](https://img.shields.io/badge/Chrome-Extension%20MV3-00F5A0?style=flat-square)
+Built with **Circom**, **snarkjs (Groth16)**, and a **Chrome Extension (Manifest V3)**.
 
-## 🎯 What This Does
+![Circom](https://img.shields.io/badge/Circom-zkSNARK-6C5CE7?style=flat-square)
+![snarkjs](https://img.shields.io/badge/snarkjs-Groth16-00D2FF?style=flat-square)
+![Chrome](https://img.shields.io/badge/Chrome-Extension%20MV3-00F5A0?style=flat-square)
 
-A user enters their birthdate in a **browser extension**. When visiting an age-gated website, the extension generates a **cryptographic proof** that the user is old enough — without ever sharing the actual birthdate. The website verifies the proof mathematically — no personal data exchanged.
+---
 
-```
-┌─────────────────────────┐          ┌─────────────────────┐
-│   Browser Extension     │          │   Demo Website      │
-│                         │          │                     │
-│  Birthdate → Circuit    │  proof   │  Receives proof     │
-│  (private, local-only)  │ ──────►  │  Verifies with      │
-│  Generates ZK proof     │          │  snarkjs.groth16    │
-│  via Groth16/BN128      │          │  ✅ Access Granted  │
-└─────────────────────────┘          └─────────────────────┘
-         ❌ Birthdate NEVER leaves this box
-```
+## Overview
 
-## 🏗️ Project Structure
+A user enters their birthdate in a browser extension. When visiting an age-gated website, the extension generates a cryptographic proof that the user meets the age requirement. The website verifies the proof mathematically. **No personal data is transmitted.**
 
 ```
-zkp age verifiction/
-├── circuits/                    # zkSNARK Circuit
-│   ├── age_verify.circom        # Circom circuit (age comparison)
-│   ├── build_circuit.ps1        # Automated build script
-│   ├── verification_key.json    # Public verification key
-│   ├── age_verify_final.zkey    # Proving key
-│   └── age_verify_js/           # Compiled WASM + witness generator
+Browser Extension                     Demo Website
++---------------------------+         +---------------------+
+| Birthdate (private)       |  proof  | Receives proof      |
+| Circom circuit generates  | ------> | Verifies via        |
+| Groth16 proof (BN128)     |         | snarkjs.groth16     |
++---------------------------+         +---------------------+
+  Birthdate NEVER leaves                Access Granted / Denied
+```
+
+---
+
+## Features
+
+| Feature | Description |
+|---------|-------------|
+| Multiple Age Thresholds | Supports 13+, 18+, and 21+ verification |
+| Client-Side Only | All proof generation happens locally in the browser |
+| Zero-Knowledge | Proof reveals only true/false, never the actual birthdate |
+| Cryptographic Security | Groth16 proof on BN128 curve (industry standard) |
+| Tamper-Proof | Mathematically impossible to forge a valid proof |
+| Proof Details Panel | Inspect protocol, curve, public signals, and raw proof data |
+
+---
+
+## Project Structure
+
+```
+zkp-age-verification/
+├── circuits/
+│   ├── age_verify.circom           # Circom circuit (age comparison logic)
+│   ├── build_circuit.ps1           # Build script (compile, setup, export)
+│   ├── verification_key.json       # Public verification key
+│   ├── age_verify_final.zkey       # Proving key
+│   └── age_verify_js/              # Compiled WASM + witness generator
 │
-├── demo-website/                # Age-Gated Demo Site
-│   ├── index.html               # Age gate + protected content
-│   ├── style.css                # Premium dark theme UI
-│   ├── verifier.js              # snarkjs Groth16 verifier
-│   └── verification_key.json    # Verification key copy
+├── demo-website/
+│   ├── index.html                  # Age gate page with threshold selector
+│   ├── style.css                   # Dark theme UI
+│   ├── verifier.js                 # snarkjs Groth16 verification logic
+│   └── verification_key.json       # Verification key
 │
-├── extension/                   # Chrome Extension (Manifest V3)
-│   ├── manifest.json            # Extension config
-│   ├── background.js            # Service worker (proof generation)
-│   ├── content.js               # Page ↔ extension bridge
-│   ├── popup/                   # Birthdate input UI
+├── extension/
+│   ├── manifest.json               # Chrome Extension config (Manifest V3)
+│   ├── background.js               # Service worker (badge management)
+│   ├── content.js                  # Page-extension communication bridge
+│   ├── popup/                      # Birthdate input UI
 │   │   ├── popup.html
 │   │   ├── popup.css
 │   │   └── popup.js
-│   ├── zkproof/                 # Bundled proof assets
+│   ├── zkproof/                    # Bundled proof assets
 │   │   ├── age_verify.wasm
 │   │   ├── age_verify_final.zkey
 │   │   ├── snarkjs.min.js
 │   │   └── verification_key.json
-│   └── icons/                   # Extension icons
+│   └── icons/
 │
+├── .gitignore
 └── README.md
 ```
 
-## 🚀 Quick Start
+---
+
+## Getting Started
 
 ### Prerequisites
+
 - Node.js 18+
 - Chrome browser
-- circom compiler (included as `circom.exe`)
+- Circom compiler (included as `circom.exe`)
 
-### 1. Build the Circuit (if not already built)
+### 1. Build the Circuit
+
 ```powershell
 cd circuits
 npm install
@@ -72,78 +94,80 @@ npm install
 ```
 
 ### 2. Load the Chrome Extension
+
 1. Open `chrome://extensions/`
-2. Enable **Developer Mode** (top right)
+2. Enable **Developer Mode** (top right toggle)
 3. Click **Load unpacked**
 4. Select the `extension/` folder
 
 ### 3. Start the Demo Website
+
 ```powershell
 cd demo-website
 npx serve .
 ```
 
-### 4. Try It Out
-1. **Click the extension icon** → Enter a birthdate (e.g., `1990-05-15`) → Save
-2. **Visit** `http://localhost:3000` (or the port shown by `serve`)
-3. **Select an age threshold**: 13+, 18+, or 21+
-4. **Click "Verify My Age"** → Extension generates proof → Website verifies
-5. ✅ **Access Granted** if age ≥ threshold, ❌ **Denied** otherwise
+### 4. Usage
 
-## ✨ Features
+1. Click the extension icon and enter your birthdate, then click **Save Securely**
+2. Visit `http://localhost:3000`
+3. Select an age threshold (13+, 18+, or 21+)
+4. Click **Verify My Age**
+5. The extension generates a zero-knowledge proof, and the website verifies it
 
-| Feature | Description |
-|---------|-------------|
-| **Multiple Age Thresholds** | Switch between 13+, 18+, and 21+ on the demo site |
-| **Premium Dark UI** | Glassmorphism design with animated particles and glowing orbs |
-| **Proof Details Panel** | View protocol, curve, public signals, and raw proof data |
-| **Privacy Badges** | Visual indicators confirming no data is sent |
-| **Extension Badge** | Green ✓ badge when birthdate is stored and ready |
+---
 
-## 🔒 Privacy & Security
+## Circuit Design
 
-| Feature | Detail |
-|---------|--------|
-| **No Server** | All proof generation is 100% client-side |
-| **Local Storage** | Birthdate stored only in `chrome.storage.local` |
-| **Zero-Knowledge** | Proof reveals ONLY true/false, not the birthdate |
-| **Cryptographic** | Groth16 proof on BN128 curve — industry standard |
-| **Tamper-Proof** | Mathematically impossible to forge a valid proof |
-
-### What's in the Public Signals?
-```json
-["1", "2026", "2", "10", "18"]
- ↑      ↑      ↑    ↑     ↑
- │      │      │    │     └─ Minimum age required
- │      │      │    └─────── Current day
- │      │      └──────────── Current month
- │      └─────────────────── Current year
- └────────────────────────── isOldEnough (1 = yes)
-```
-**Notice: NO birthdate appears in public signals!** 🔐
-
-## 🧮 Circuit Design
-
-The Circom circuit (`age_verify.circom`) works as follows:
+The Circom circuit (`age_verify.circom`) implements the following logic:
 
 ```
-Private Inputs:  birthYear, birthMonth, birthDay  (NEVER revealed)
+Private Inputs:  birthYear, birthMonth, birthDay       (never revealed)
 Public Inputs:   currentYear, currentMonth, currentDay, minAge
 
-Logic:
+Steps:
   1. Validate date ranges (month 1-12, day 1-31, year 1900-2100)
-  2. Convert dates to day-counts: year×365 + month×30 + day
-  3. Prove: currentDays - birthDays ≥ minAge × 365
+  2. Convert dates to day counts: year * 365 + month * 30 + day
+  3. Assert: currentDays - birthDays >= minAge * 365
   4. Output: isOldEnough = 1
 ```
 
-## 🛠️ Tech Stack
+---
 
-- **Circom 2.0** — Circuit definition language
-- **snarkjs** — JavaScript zkSNARK implementation (Groth16)
-- **Chrome Extension** — Manifest V3, service workers
-- **Vanilla HTML/CSS/JS** — No framework dependencies
+## Privacy Guarantees
 
-## 📝 License
+### Public Signals
 
-MIT — Use freely for learning, portfolios, and real-world privacy tools.
+The only data visible to the verifier:
+
+```json
+["1", "2026", "2", "10", "18"]
+```
+
+| Index | Value | Meaning |
+|-------|-------|---------|
+| 0 | `1` | isOldEnough (boolean) |
+| 1 | `2026` | Current year |
+| 2 | `2` | Current month |
+| 3 | `10` | Current day |
+| 4 | `18` | Minimum age required |
+
+**The birthdate does not appear in the public signals.** The verifier learns only whether the age requirement is satisfied.
+
+---
+
+## Tech Stack
+
+| Component | Technology |
+|-----------|-----------|
+| Circuit | Circom 2.0 |
+| Proof System | snarkjs (Groth16 / BN128) |
+| Extension | Chrome Manifest V3 |
+| Frontend | Vanilla HTML, CSS, JavaScript |
+| Storage | chrome.storage.local |
+
+---
+
+## License
+
+MIT
